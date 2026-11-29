@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="id" data-mode="terang">
+<head>
+<script src="tema.js"></script>
+<script>
+/* Set mode dari TEMA.mode sebelum render (tanpa kedip). */
+(function () {
+  var m = (window.TEMA && TEMA.mode) || 'terang';
+  if (m === 'auto') m = matchMedia('(prefers-color-scheme: dark)').matches ? 'gelap' : 'terang';
+  document.documentElement.setAttribute('data-mode', m);
+})();
+</script>
+<link rel="stylesheet" href="tema.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Toko</title>
+<meta name="description" content="Aplikasi kasir offline untuk UMKM: produk, stok, struk, laporan.">
+<meta name="theme-color" content="#2f7a4d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fontTema" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Layar masuk -->
+<section id="layarMasuk" class="masuk" hidden>
+  <div class="masuk-merek">
+    <div class="merek"><svg class="logo" viewBox="0 0 64 64" width="128" height="128" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--aksen)"/><rect x="14" y="16" width="36" height="24" rx="4" fill="#fff"/><rect x="19" y="21" width="16" height="4" rx="2" fill="var(--utama)"/><rect x="19" y="29" width="26" height="3" rx="1.5" fill="color-mix(in srgb,var(--utama) 45%,#fff)"/><path d="M20 44h24l3 6H17z" fill="#fff"/></svg><span id="masukToko" data-tema-nama>Smart Toko</span></div>
+    <p class="masuk-slogan">Jualan cepat, stok rapi,<br>laporan beres, tanpa internet.</p>
+  </div>
+  <div class="masuk-form">
+  <div class="masuk-kartu">
+    <h1 id="masukJudul">Masuk</h1>
+    <p class="redup" id="masukInfo">Masukkan nomor WhatsApp dan password.</p>
+    <form class="form masuk-isian" id="formMasuk" autocomplete="on" novalidate>
+      <label>Nomor WhatsApp<input id="inWa" type="tel" inputmode="tel" placeholder="081234567890" autocomplete="username"></label>
+      <label id="lbKode" hidden>Kode pemulihan (8 angka)<input id="inKode" type="text" inputmode="numeric" maxlength="9" autocomplete="off"></label>
+      <label><span id="tSandi">Password</span><input id="inSandi" type="password" autocomplete="current-password"></label>
+      <label id="lbSandi2" hidden>Ulangi password<input id="inSandi2" type="password" autocomplete="new-password"></label>
+      <p class="peringatan-scan" id="masukPesan" role="alert" hidden></p>
+      <button class="tombol utama besar" id="btnMasuk" type="submit">Masuk</button>
+      <button type="button" class="tautan" id="btnLupa">Lupa password?</button>
+    </form>
+  </div>
+  </div>
+</section>
+
+<div id="aplikasi" class="app" hidden>
+  <nav class="samping">
+    <div class="merek"><svg class="logo" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--utama)"/><rect x="14" y="16" width="36" height="24" rx="4" fill="color-mix(in srgb,var(--utama) 18%,#fff)"/><rect x="19" y="21" width="16" height="4" rx="2" fill="var(--utama)"/><rect x="19" y="29" width="26" height="3" rx="1.5" fill="color-mix(in srgb,var(--utama) 55%,#fff)"/><path d="M20 44h24l3 6H17z" fill="var(--aksen)"/></svg><span id="namaTokoNav" data-tema-nama>Kasir UMKM</span></div>
+    <button class="nav aktif" data-hal="kasir"><svg viewBox="0 0 24 24"><path d="M3 5h18v10H3zM7 19h10M12 15v4"/></svg><span>Kasir</span></button>
+    <button class="nav" data-hal="produk"><svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10"/></svg><span>Produk</span></button>
+    <button class="nav" data-hal="riwayat"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg><span>Riwayat</span></button>
+    <button class="nav" data-hal="laporan"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Laporan</span></button>
+    <button class="nav" data-hal="zakat"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 7h6M9 11h2M13 11h2M9 15h2M13 15h2"/></svg><span>Zakat</span></button>
+    <button class="nav" data-hal="atur"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg><span>Atur</span></button>
+    <div class="pengguna"><span class="avatar" id="avatarKasir" aria-hidden="true">A</span><span id="namaKasir">-</span><button id="btnKeluar" class="tautan" aria-label="Keluar"><svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></button></div>
+  </nav>
+
+  <main>
+    <!-- KASIR -->
+    <section class="hal aktif" id="hal-kasir">
+      <div class="pos">
+        <div class="pos-kiri">
+          <header class="bar">
+            <div class="bar-judul"><h2>Pilih menu</h2><span class="redup kecil" id="tglHariIni"></span></div>
+            <label class="cari"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="cariProduk" type="search" placeholder="Cari menu…" aria-label="Cari produk"></label>
+            <button type="button" class="tombol" id="btnScan" aria-label="Scan produk lewat kamera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Scan produk</button>
+          </header>
+          <div class="chip-baris" id="chipKategori"></div>
+          <div class="grid-produk" id="gridProduk"></div>
+        </div>
+        <aside class="keranjang" id="panelKeranjang">
+          <header class="ker-kepala">
+            <div><h2>Pesanan <span id="kerNomor" class="nomor">#0001</span></h2><span class="redup kecil" id="kerJumlah">0 item</span></div>
+            <button class="tautan" id="btnKosongkan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Kosongkan</button>
+          </header>
+          <ul class="ker-daftar" id="kerDaftar"></ul>
+          <div class="ker-ringkas">
+            <div class="baris"><span>Subtotal</span><b id="kSubtotal">Rp0</b></div>
+            <div class="baris diskon" id="kDiskonBaris">
+              <span>Diskon</span>
+              <span class="diskon-input">
+                <input id="inDiskon" type="number" min="0" inputmode="numeric" value="0" aria-label="Nilai diskon">
+                <select id="tipeDiskon" aria-label="Tipe diskon"><option value="rp">Rp</option><option value="persen">%</option></select>
+              </span>
+            </div>
+            <div class="baris total"><span>Total</span><b id="kTotal">Rp0</b></div>
+            <button class="tombol utama besar" id="btnBayar" disabled><span>Bayar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </aside>
+        <button class="fab-keranjang" id="fabKeranjang"><span class="fab-n"><span id="fabJumlah">0</span> item</span><b id="fabTotal">Rp0</b><span class="fab-lihat">Lihat pesanan</span></button>
+      </div>
+    </section>
+
+    <!-- PRODUK -->
+    <section class="hal" id="hal-produk">
+      <header class="hal-kepala">
+        <h2>Produk &amp; Stok</h2>
+        <div class="aksi">
+          <button class="tombol" id="btnKategori">Kategori</button>
+          <button class="tombol utama" id="btnTambahProduk">+ Produk</button>
+        </div>
+      </header>
+      <input id="cariKelola" type="search" placeholder="Cari nama produk…" class="cari-lebar">
+      <div class="tabel-bungkus"><table class="tabel" id="tabelProduk"></table></div>
+    </section>
+
+    <!-- RIWAYAT -->
+    <section class="hal" id="hal-riwayat">
+      <header class="hal-kepala">
+        <h2>Riwayat Transaksi</h2>
+        <div class="aksi"><input type="date" id="filterTanggal" aria-label="Filter tanggal"><button class="tombol" id="btnEksporTrx">Ekspor CSV</button></div>
+      </header>
+      <div class="daftar-trx" id="daftarTrx"></div>
+    </section>
+
+    <!-- LAPORAN -->
+    <section class="hal" id="hal-laporan">
+      <header class="hal-kepala">
+        <h2>Laporan</h2>
+        <div class="aksi segmen" id="segLaporan">
+          <button data-mode="hari" class="aktif">Harian</button>
+          <button data-mode="bulan">Bulanan</button>
+        </div>
+      </header>
+      <input type="date" id="tglLaporan" class="cari-lebar" aria-label="Tanggal laporan">
+      <div class="kartu-angka" id="kartuAngka"></div>
+      <div class="dua-kolom">
+        <div class="panel"><h3 id="judulGrafik">Penjualan per jam</h3><div id="grafik" class="grafik"></div></div>
+        <div class="panel"><h3>Produk terlaris</h3><ol id="terlaris" class="terlaris"></ol></div>
+      </div>
+      <div class="panel"><h3>Metode bayar</h3><div id="metodeRingkas" class="metode-ringkas"></div></div>
+    </section>
+
+    <!-- PENGATURAN -->
+    <!-- ZAKAT -->
+    <section class="hal" id="hal-zakat">
+      <header class="hal-kepala"><h2>Kalkulator zakat</h2></header>
+      <div id="zakatIsi"></div>
+    </section>
+
+    <section class="hal" id="hal-atur">
+      <header class="hal-kepala"><h2>Pengaturan</h2></header>
+      <div class="dua-kolom">
+        <form class="panel form" id="formToko">
+          <h3>Profil toko (untuk struk)</h3>
+          <label>Nama toko<input name="nama" required></label>
+          <label>Alamat<input name="alamat"></label>
+          <label>Telepon<input name="telp"></label>
+          <label>Catatan kaki struk<input name="footer"></label>
+          <label>Nama bank &amp; no. rekening (transfer)<input name="rekening"></label>
+          <button class="tombol utama">Simpan</button>
+        </form>
+        <div class="panel form">
+          <h3>QRIS toko</h3>
+          <p class="redup kecil">Unggah gambar QRIS toko. Gambar ini tampil saat pelanggan membayar dengan QRIS.</p>
+          <div id="qrisPratinjau" class="qris"></div>
+          <label class="tombol">Pilih gambar QRIS<input id="fileQris" type="file" accept="image/*" hidden></label>
+          <button type="button" class="tautan" id="btnQrisHapus">Hapus QRIS</button>
+        </div>
+      </div>
+      <div class="panel form" id="panelScan">
+        <h3>Scan produk</h3>
+        <p class="redup kecil">Tanpa latih. Taruh produk di depan kamera dan tahan: ada hitung mundur 3 detik lalu produk dipotret 1 kali dan dicocokkan dengan foto produk yang terdaftar. Kalau kemiripannya mencapai batas di bawah, produk langsung terpilih dan jumlahnya bisa diubah dengan tombol - dan +. Kalau belum terpilih, tekan Potret manual atau Pilih produk di layar scan. Flash menyala otomatis dan bisa dimatikan di layar scan.</p>
+        <label>Ketelitian scan (% kemiripan minimal, 50-95)<input id="setAmbang" type="number" inputmode="numeric" min="50" max="95" value="70"></label>
+      </div>
+      <div class="panel form" id="panelKeamanan">
+        <h3>Keamanan akun</h3>
+        <p class="redup kecil">Login memakai nomor WhatsApp dan password. Nomor WhatsApp admin: <b id="waAkun">-</b></p>
+        <button type="button" class="tombol" id="btnKeamanan">Ubah nomor WA / password</button>
+      </div>
+      <div class="panel">
+        <h3>Data</h3>
+        <div class="aksi wrap">
+          <button class="tombol" id="btnBackup">Backup JSON</button>
+          <label class="tombol">Pulihkan JSON<input type="file" id="fileBackup" accept=".json,application/json" hidden></label>
+          <button class="tombol" id="btnEksporProduk">Ekspor produk CSV</button>
+          <label class="tombol">Impor produk CSV<input type="file" id="fileCsv" accept=".csv,text/csv" hidden></label>
+          <button class="tombol bahaya" id="btnReset">Hapus semua data</button>
+        </div>
+        <p class="redup kecil">Format CSV produk: nama,kategori,stok,varian (varian ditulis <code>Reguler:15000|Large:20000</code>). Semua data tersimpan di perangkat ini saja (offline).</p>
+      </div>
+      <p class="redup kecil versi-app" id="versiApp"></p>
+    </section>
+  </main>
+
+  <nav class="bawah" id="navBawah"></nav>
+</div>
+
+<!-- Dialog -->
+<dialog id="dlg"><form method="dialog" id="dlgIsi"></form></dialog>
+
+<!-- Struk cetak -->
+<div id="struk" class="struk" aria-hidden="true"></div>
+<div id="toast" class="toast" role="status"></div>
+
+<script src="angka.js"></script>
+<script src="fitur.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
