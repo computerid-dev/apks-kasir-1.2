@@ -1,0 +1,11 @@
+/* TEMA — pengaturan warna & nama toko */
+:root {
+  --tema-utama: #2f7a4d;    /* warna brand utama (tombol, tautan, sorotan) */
+  --tema-aksen: #f2b33d;    /* warna aksen kedua (badge, grafik, highlight) */
+  --tema-radius: 8px;       /* sudut kartu/tombol */
+  --tema-font: "DM Sans", system-ui, sans-serif;
+  --tema-latar: #f1f5ec;   /* latar halaman */
+  --tema-panel: #ffffff;   /* kartu/panel/form */
+  --tema-nav: #1e4d33;     /* sidebar/header/nav bawah */
+  --tema-teks: #17201a;    /* teks utama */
+}
