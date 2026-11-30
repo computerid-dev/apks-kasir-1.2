@@ -1,0 +1,6 @@
+{
+  "name": "KasirKu",
+  "description": "Aplikasi kasir UMKM dengan AI scan produk, laporan keuangan real-time, manajemen stok otomatis, analitik penjualan, pembayaran digital, ekspor PDF/Excel/ZIP, sinkronisasi cloud, dan cetak struk Bluetooth.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
