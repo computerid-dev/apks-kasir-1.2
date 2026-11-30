@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Harus berupa VectorDrawable karena dipakai lewat painterResource() di Compose -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="360dp"
+    android:height="200dp"
+    android:viewportWidth="360"
+    android:viewportHeight="200">
+    <path android:pathData="M0,0h360v200h-360z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="0"
+                android:startY="0"
+                android:endX="360"
+                android:endY="200"
+                android:type="linear">
+                <item android:color="#FF0F3D2B" android:offset="0.0" />
+                <item android:color="#FF0A2A1E" android:offset="0.55" />
+                <item android:color="#FF07140E" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#2234D399"
+        android:pathData="M300,-20m-90,0a90,90 0,1 1,180 0a90,90 0,1 1,-180 0" />
+    <path
+        android:fillColor="#1A34D399"
+        android:pathData="M40,210m-70,0a70,70 0,1 1,140 0a70,70 0,1 1,-140 0" />
+</vector>
