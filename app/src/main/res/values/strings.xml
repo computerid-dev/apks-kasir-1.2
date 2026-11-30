@@ -1,4 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Web App</string>
+    <string name="app_name">KasirKu</string>
+    <string name="channel_low_stock_name">Peringatan Stok Menipis</string>
+    <string name="channel_low_stock_desc">Notifikasi otomatis saat stok produk mencapai batas minimum.</string>
+    <string name="nav_pos">Kasir</string>
+    <string name="nav_inventory">Stok</string>
+    <string name="nav_analytics">Analitik</string>
+    <string name="nav_settings">Pengaturan</string>
 </resources>
